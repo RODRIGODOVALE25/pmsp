@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Plano de estudos interativo — Soldado PM 2ª Classe PMSP — Edital DP-2/321/25 — Banca VUNESP">
+<meta name="theme-color" content="#0a0c14">
+<title>Plano de Estudos — Soldado PMSP 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a0c14;--paper:#f4f2ed;--cream:#eae7de;
+  --gold:#d4a843;--gold-light:#f0cc6a;--gold-dim:#8a6820;
+  --red:#b83232;--green:#1a6e45;--blue:#1a3f8a;--purple:#5c2a8e;
+  --orange:#b85e20;--teal:#0e6e6e;
+  --muted:#696560;--border:#ccc8be;--shadow:rgba(10,12,20,0.14);
+  --police:#1a2650;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Barlow',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;padding-bottom:80px;}
+
+/* NAV TABS */
+.nav-tabs{position:sticky;top:0;z-index:100;background:var(--police);display:flex;overflow-x:auto;border-bottom:3px solid var(--gold-dim);}
+.nav-tab{flex-shrink:0;padding:14px 20px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(244,242,237,.4);cursor:pointer;border:none;background:transparent;transition:color .2s;white-space:nowrap;position:relative;font-family:'Barlow',sans-serif;}
+.nav-tab.active{color:var(--gold);}
+.nav-tab.active::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:3px;background:var(--gold);}
+.nav-tab:hover{color:rgba(244,242,237,.8);}
+.page{display:none;}
+.page.active{display:block;}
+
+/* TOAST */
+#save-toast{position:fixed;bottom:24px;right:24px;background:var(--police);color:var(--gold);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1px;padding:10px 16px;border-radius:6px;border:1px solid var(--gold-dim);opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;pointer-events:none;z-index:999;}
+#save-toast.show{opacity:1;transform:translateY(0);}
+
+/* HERO */
+.hero{background:var(--police);color:var(--paper);padding:48px 32px 40px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent,transparent 20px,rgba(212,168,67,.04) 20px,rgba(212,168,67,.04) 21px);}
+.hero::after{content:'⭐';position:absolute;right:32px;top:50%;transform:translateY(-50%);font-size:80px;opacity:.06;pointer-events:none;}
+.hero-inner{position:relative;max-width:760px;margin:0 auto;}
+.badge{display:inline-block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-dim);padding:4px 10px;border-radius:2px;margin-bottom:14px;}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,7vw,64px);line-height:1;letter-spacing:2px;margin-bottom:6px;}
+.hero h1 em{color:var(--gold);font-style:normal;}
+.hero p{font-size:13px;color:rgba(244,242,237,.55);font-weight:300;max-width:520px;line-height:1.6;margin-top:6px;}
+
+/* STATS BAR */
+.stats-bar{background:var(--gold);display:flex;overflow-x:auto;}
+.stat{flex:1;min-width:100px;padding:12px 16px;text-align:center;border-right:1px solid var(--gold-dim);}
+.stat:last-child{border-right:none;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--police);display:block;letter-spacing:1px;}
+.stat-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-dim);}
+
+/* PIX BANNER */
+.pix-banner{background:linear-gradient(135deg,var(--police),#2a3d7a);border-bottom:2px solid var(--gold-dim);padding:10px 20px;text-align:center;font-size:12px;color:rgba(244,242,237,.8);font-family:'DM Mono',monospace;}
+.pix-banner strong{color:var(--gold);}
+.pix-banner a{color:var(--gold-light);text-decoration:none;}
+
+/* SHARED */
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;padding:28px 20px 12px;max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px;}
+.section-title::after{content:'';flex:1;height:2px;background:linear-gradient(to right,var(--gold-dim),transparent);}
+.card{background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 2px 8px var(--shadow);}
+.reset-btn{display:inline-flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);background:white;padding:6px 12px;border-radius:6px;cursor:pointer;transition:all .15s;}
+.reset-btn:hover{color:var(--red);border-color:var(--red);}
+
+/* DASHBOARD */
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 20px;max-width:760px;margin:0 auto;}
+@media(max-width:520px){.dash-grid{grid-template-columns:1fr;}}
+
+.streak-card{grid-column:1/-1;padding:24px 28px;display:flex;align-items:center;gap:24px;background:var(--police);color:var(--paper);border-radius:10px;position:relative;overflow:hidden;}
+.streak-card::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent,transparent 16px,rgba(212,168,67,.05) 16px,rgba(212,168,67,.05) 17px);}
+.streak-fire{font-size:52px;line-height:1;position:relative;flex-shrink:0;}
+.streak-info{position:relative;}
+.streak-num{font-family:'Bebas Neue',sans-serif;font-size:56px;color:var(--gold);line-height:1;letter-spacing:2px;}
+.streak-label{font-size:13px;color:rgba(244,242,237,.55);margin-top:2px;}
+.streak-best{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold-dim);margin-top:6px;}
+.streak-meta{margin-left:auto;position:relative;text-align:center;}
+.streak-meta-num{font-size:32px;font-family:'Bebas Neue',sans-serif;color:var(--gold);letter-spacing:1px;}
+.streak-meta-label{font-size:10px;color:rgba(244,242,237,.4);font-family:'DM Mono',monospace;}
+
+.goal-card{padding:20px 24px;}
+.goal-card h3{font-size:13px;font-weight:700;margin-bottom:14px;text-transform:uppercase;letter-spacing:.8px;}
+.goal-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.goal-row label{font-size:13px;flex:1;}
+.goal-row input[type=number]{width:62px;padding:4px 8px;border:1px solid var(--border);border-radius:6px;font-family:'DM Mono',monospace;font-size:13px;text-align:center;background:var(--paper);color:var(--ink);}
+.goal-bar{height:8px;background:var(--cream);border-radius:4px;overflow:hidden;margin-top:10px;}
+.goal-fill{height:100%;background:var(--green);border-radius:4px;transition:width .4s ease;}
+.goal-status{font-size:11px;color:var(--muted);margin-top:6px;font-family:'DM Mono',monospace;}
+
+.heatmap-card{grid-column:1/-1;padding:20px 24px;}
+.heatmap-card h3{font-size:13px;font-weight:700;margin-bottom:14px;text-transform:uppercase;letter-spacing:.8px;}
+.heatmap{display:flex;gap:3px;flex-wrap:wrap;}
+.hm-day{width:14px;height:14px;border-radius:3px;background:var(--cream);position:relative;cursor:default;}
+.hm-day.s1{background:#bad6c2;}
+.hm-day.s2{background:#70b88e;}
+.hm-day.s3{background:#2e9458;}
+.hm-day.s4{background:var(--green);}
+.hm-day.today{outline:2px solid var(--gold);outline-offset:1px;}
+.hm-tip{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--police);color:var(--paper);font-size:10px;font-family:'DM Mono',monospace;padding:4px 8px;border-radius:4px;white-space:nowrap;z-index:10;pointer-events:none;}
+.hm-day:hover .hm-tip{display:block;}
+.hm-legend{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:10px;color:var(--muted);}
+.hm-sq{width:12px;height:12px;border-radius:2px;}
+
+.chart-card{grid-column:1/-1;padding:20px 24px;}
+.chart-card h3{font-size:13px;font-weight:700;margin-bottom:16px;text-transform:uppercase;letter-spacing:.8px;}
+.bar-chart{display:flex;flex-direction:column;gap:10px;}
+.bar-row{display:flex;align-items:center;gap:10px;}
+.bar-label{font-size:12px;width:120px;flex-shrink:0;font-weight:600;}
+.bar-track{flex:1;height:10px;background:var(--cream);border-radius:5px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:5px;transition:width .6s ease;}
+.bar-val{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);min-width:36px;text-align:right;}
+
+/* CHECKLIST */
+.progress-section{padding:24px 20px;max-width:760px;margin:0 auto;}
+.progress-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.progress-header h2{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;}
+.overall-progress{display:flex;align-items:center;gap:20px;background:white;border:1px solid var(--border);border-radius:10px;padding:20px 24px;box-shadow:0 2px 12px var(--shadow);}
+.ring-wrap{position:relative;flex-shrink:0;}
+.ring-wrap svg{display:block;}
+.ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ring-pct{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--police);letter-spacing:1px;}
+.ring-sub{font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.progress-info h3{font-size:15px;font-weight:700;margin-bottom:4px;}
+.progress-info p{font-size:13px;color:var(--muted);}
+.progress-info p span{font-family:'DM Mono',monospace;}
+.elim-note{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-family:'DM Mono',monospace;background:#fff8e1;color:#7a5200;border:1px solid #d4a843;border-radius:4px;padding:3px 8px;margin-top:6px;}
+
+.discipline-card{max-width:760px;margin:0 auto 14px;padding:0 20px;}
+.card-inner{background:white;border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:0 2px 8px var(--shadow);transition:box-shadow .2s;}
+.card-inner:hover{box-shadow:0 4px 20px var(--shadow);}
+.card-header{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;user-select:none;transition:background .15s;}
+.card-header:hover{background:var(--cream);}
+.card-icon{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.card-meta{flex:1;}
+.card-meta h3{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+.card-info{display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap;}
+.pill{font-size:10px;font-family:'DM Mono',monospace;padding:2px 8px;border-radius:20px;font-weight:500;letter-spacing:.5px;}
+.pill-q{background:#e6edf8;color:var(--blue);}
+.pill-peso{background:#fdf5e0;color:var(--gold-dim);}
+.pill-elim{background:#fdf0f0;color:var(--red);}
+.pill-class{background:#eef8f2;color:var(--green);}
+.card-pct{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);margin-right:4px;min-width:36px;text-align:right;}
+.mini-bar{width:60px;height:4px;background:var(--cream);border-radius:2px;overflow:hidden;}
+.mini-fill{height:100%;border-radius:2px;transition:width .4s ease;}
+.chevron{font-size:13px;color:var(--muted);transition:transform .25s;flex-shrink:0;}
+.card-inner.open .chevron{transform:rotate(180deg);}
+.topics-list{display:none;border-top:1px solid var(--border);padding:0 20px 16px;}
+.card-inner.open .topics-list{display:block;}
+.topic-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px dashed var(--border);cursor:pointer;transition:opacity .15s;}
+.topic-item:last-child{border-bottom:none;}
+.topic-item:hover{opacity:.8;}
+.topic-check{width:20px;height:20px;border:2px solid var(--border);border-radius:5px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .15s;background:white;}
+.topic-item.done .topic-check{background:var(--green);border-color:var(--green);}
+.topic-item.done .topic-check::after{content:'✓';color:white;font-size:12px;font-weight:700;}
+.topic-text{flex:1;}
+.topic-name{font-size:13px;font-weight:600;line-height:1.4;}
+.topic-item.done .topic-name{text-decoration:line-through;color:var(--muted);}
+.topic-tag{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);margin-top:2px;}
+.hot-tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:#fdf0f0;color:var(--red);border:1px solid #f5c4c0;border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:middle;}
+.bloco-info{max-width:760px;margin:0 auto 8px;padding:0 20px;}
+.bloco-info-inner{background:#fffbf0;border:1px solid var(--gold);border-radius:8px;padding:10px 14px;font-size:12px;color:#7a5200;display:flex;gap:8px;align-items:flex-start;}
+
+/* AGENDA */
+.agenda-wrap{max-width:760px;margin:0 auto;padding:0 20px 20px;}
+.week-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-top:4px;}
+.week-nav h3{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;}
+.week-btn{background:white;border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;transition:all .15s;color:var(--ink);font-family:'Barlow',sans-serif;}
+.week-btn:hover{background:var(--cream);}
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;}
+@media(max-width:600px){.week-grid{grid-template-columns:repeat(4,1fr);}}
+.day-col{background:white;border:1px solid var(--border);border-radius:10px;padding:12px 10px;min-height:110px;transition:box-shadow .2s;}
+.day-col.today-col{border-color:var(--gold);box-shadow:0 0 0 2px rgba(212,168,67,.2);}
+.day-name{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:2px;}
+.day-date{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--ink);margin-bottom:8px;letter-spacing:1px;}
+.day-col.today-col .day-date{color:var(--gold);}
+.day-tasks{display:flex;flex-direction:column;gap:4px;}
+.day-task{display:flex;align-items:flex-start;gap:5px;font-size:11px;line-height:1.3;padding:4px 6px;border-radius:4px;cursor:pointer;background:var(--cream);transition:all .15s;border:none;text-align:left;width:100%;font-family:'Barlow',sans-serif;color:var(--ink);}
+.day-task.task-done{opacity:.5;text-decoration:line-through;}
+.task-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:3px;}
+.add-task-btn{margin-top:6px;width:100%;font-size:11px;color:var(--muted);border:1px dashed var(--border);background:none;border-radius:4px;padding:5px;cursor:pointer;transition:all .15s;font-family:'Barlow',sans-serif;}
+.add-task-btn:hover{color:var(--gold);border-color:var(--gold);}
+
+/* MODAL */
+.modal-backdrop{position:fixed;inset:0;background:rgba(10,12,20,.55);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-backdrop.show{display:flex;}
+.modal{background:white;border-radius:14px;padding:28px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(10,12,20,.3);}
+.modal h3{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1.5px;margin-bottom:20px;}
+.modal label{display:block;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.modal input,.modal select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-family:'Barlow',sans-serif;font-size:13px;color:var(--ink);background:var(--paper);margin-bottom:16px;}
+.modal-btns{display:flex;gap:10px;justify-content:flex-end;}
+.btn-cancel{padding:9px 18px;border:1px solid var(--border);border-radius:8px;background:white;font-size:13px;cursor:pointer;color:var(--muted);transition:all .15s;font-family:'Barlow',sans-serif;}
+.btn-cancel:hover{background:var(--cream);}
+.btn-save{padding:9px 18px;border:none;border-radius:8px;background:var(--gold);color:var(--police);font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;font-family:'Barlow',sans-serif;}
+.btn-save:hover{background:var(--gold-light);}
+.btn-del{padding:9px 14px;border:1px solid var(--red);border-radius:8px;background:white;color:var(--red);font-size:13px;cursor:pointer;transition:all .15s;margin-right:auto;font-family:'Barlow',sans-serif;}
+.btn-del:hover{background:#fdf0f0;}
+
+/* CRONOGRAMA */
+.timeline-section{padding:0 20px;max-width:760px;margin:0 auto;}
+.phase-block{background:white;border:1px solid var(--border);border-radius:10px;margin-bottom:12px;overflow:hidden;box-shadow:0 2px 8px var(--shadow);}
+.phase-header{display:flex;align-items:center;gap:14px;padding:14px 20px;background:var(--police);color:var(--paper);}
+.phase-num{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--gold);min-width:28px;letter-spacing:1px;}
+.phase-header h3{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+.phase-header span{font-size:11px;color:rgba(244,242,237,.45);margin-left:auto;font-family:'DM Mono',monospace;}
+.phase-body{padding:16px 20px;}
+.phase-rows{display:flex;flex-direction:column;gap:8px;}
+.phase-row{display:flex;align-items:center;gap:10px;font-size:13px;}
+.phase-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px;max-width:760px;margin:0 auto;}
+@media(max-width:520px){.tips-grid{grid-template-columns:1fr;}}
+.tip-card{background:white;border:1px solid var(--border);border-radius:10px;padding:16px 18px;box-shadow:0 2px 8px var(--shadow);}
+.tip-card h4{font-size:12px;font-weight:700;margin-bottom:8px;text-transform:uppercase;letter-spacing:.8px;}
+.tip-card ul{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.tip-card li{font-size:12px;color:var(--muted);padding-left:14px;position:relative;line-height:1.5;}
+.tip-card li::before{content:'▸';position:absolute;left:0;color:var(--gold);font-size:10px;top:2px;}
+.footer{text-align:center;padding:28px 20px 0;font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:.5px;}
+
+/* CRONO TABLE */
+.crono-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:16px;}
+.crono-table th{background:var(--police);color:var(--gold);padding:8px 12px;text-align:left;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.8px;text-transform:uppercase;}
+.crono-table td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+.crono-table tr:nth-child(even) td{background:var(--cream);}
+.crono-table-wrap{background:white;border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:0 2px 8px var(--shadow);margin-bottom:16px;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--cream);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+/* MOBILE BOTTOM NAV */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:150;background:var(--police);border-top:1px solid rgba(255,255,255,.08);padding:0 0 env(safe-area-inset-bottom,0);}
+.bottom-nav-inner{display:flex;}
+.bn-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 4px 8px;gap:3px;border:none;background:transparent;cursor:pointer;color:rgba(244,242,237,.35);transition:color .18s;-webkit-tap-highlight-color:transparent;min-height:56px;}
+.bn-tab.active{color:var(--gold);}
+.bn-icon{font-size:20px;line-height:1;}
+.bn-label{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;font-family:'Barlow',sans-serif;}
+.bn-tab.active .bn-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);margin-top:2px;}
+
+@media(max-width:600px){
+  .hero{padding:24px 16px 20px;}
+  .hero h1{font-size:38px;}
+  .nav-tabs{display:none;}
+  .bottom-nav{display:block;}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0));}
+  .stat{min-width:80px;padding:10px 12px;}
+  .stat-num{font-size:20px;}
+  .stat-label{font-size:8px;}
+  .section-title{font-size:22px;padding:20px 14px 10px;}
+  .dash-grid{grid-template-columns:1fr;padding:0 12px;gap:12px;}
+  .streak-card{padding:16px 18px;gap:14px;}
+  .streak-num{font-size:44px;}
+  .discipline-card{padding:0 12px;}
+  .bloco-info{padding:0 12px;}
+  .card-header{padding:12px 14px;gap:10px;}
+  .topics-list{padding:0 12px 12px;}
+  .topic-item{padding:11px 0;gap:10px;}
+  .topic-check{width:22px;height:22px;}
+  .topic-name{font-size:13px;}
+  .progress-section{padding:16px 12px;}
+  .overall-progress{padding:16px 16px;gap:14px;}
+  .agenda-wrap{padding:0 12px 12px;}
+  .week-grid{grid-template-columns:1fr !important;}
+  .day-col{min-height:auto;display:flex;flex-direction:row;align-items:flex-start;gap:12px;flex-wrap:wrap;}
+  .day-col .day-tasks{flex:1;}
+  .timeline-section{padding:0 12px;}
+  .tips-grid{padding:0 12px;grid-template-columns:1fr;}
+  .modal-backdrop{align-items:flex-end;padding:0;}
+  .modal{border-radius:16px 16px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0));max-width:100%;}
+  #save-toast{bottom:calc(70px + env(safe-area-inset-bottom,0));right:14px;}
+}
+</style>
+</head>
+<body>
+
+<div id="save-toast">✓ salvo</div>
+
+<div class="pix-banner">
+  🚔 Projeto gratuito · Contribuição voluntária · <strong>PIX: 07641749674</strong> · Ajude a manter este plano de estudos
+</div>
+
+<nav class="bottom-nav" id="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="bn-tab active" onclick="switchTab('dashboard',this)" data-tab="dashboard">
+      <span class="bn-icon">📊</span><span class="bn-label">Dashboard</span><div class="bn-dot"></div>
+    </button>
+    <button class="bn-tab" onclick="switchTab('checklist',this)" data-tab="checklist">
+      <span class="bn-icon">✅</span><span class="bn-label">Checklist</span><div class="bn-dot"></div>
+    </button>
+    <button class="bn-tab" onclick="switchTab('agenda',this)" data-tab="agenda">
+      <span class="bn-icon">🗓️</span><span class="bn-label">Agenda</span><div class="bn-dot"></div>
+    </button>
+    <button class="bn-tab" onclick="switchTab('cronograma',this)" data-tab="cronograma">
+      <span class="bn-icon">📅</span><span class="bn-label">Dicas</span><div class="bn-dot"></div>
+    </button>
+  </div>
+</nav>
+
+<div class="modal-backdrop" id="task-modal">
+  <div class="modal">
+    <h3 id="modal-title">Nova Tarefa</h3>
+    <label>Tarefa</label>
+    <input type="text" id="task-input" placeholder="Ex: Estudar concordância verbal" maxlength="60">
+    <label>Disciplina</label>
+    <select id="task-color">
+      <option value="#1a3f8a">📘 Língua Portuguesa</option>
+      <option value="#1a6e45">📐 Matemática</option>
+      <option value="#8a6820">🌍 Conhecimentos Gerais</option>
+      <option value="#5c2a8e">💻 Informática</option>
+      <option value="#1a2650">🏛️ Adm. Pública</option>
+      <option value="#b83232">✍️ Redação</option>
+      <option value="#0e6e6e">🏃 Aptidão Física</option>
+    </select>
+    <div class="modal-btns">
+      <button class="btn-del" id="modal-del" style="display:none" onclick="deleteTask()">Excluir</button>
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-save" onclick="saveTask()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="badge">Edital DP-2/321/25 · Banca VUNESP · 2.200 Vagas</div>
+    <h1>Soldado PM<br><em>2ª Classe</em></h1>
+    <p>Plano de estudos baseado no Anexo B do edital. Dashboard · Streak · Agenda · Checklist completo por disciplina.</p>
+  </div>
+</div>
+<div class="stats-bar">
+  <div class="stat"><span class="stat-num">60</span><span class="stat-label">Questões Obj.</span></div>
+  <div class="stat"><span class="stat-num">5</span><span class="stat-label">Disciplinas</span></div>
+  <div class="stat"><span class="stat-num">40pts</span><span class="stat-label">Redação</span></div>
+  <div class="stat"><span class="stat-num">50%</span><span class="stat-label">Mín. Aprova.</span></div>
+  <div class="stat"><span class="stat-num">2.200</span><span class="stat-label">Vagas</span></div>
+</div>
+
+<nav class="nav-tabs">
+  <button class="nav-tab active" onclick="switchTab('dashboard',this)">📊 Dashboard</button>
+  <button class="nav-tab" onclick="switchTab('checklist',this)">✅ Checklist</button>
+  <button class="nav-tab" onclick="switchTab('agenda',this)">🗓️ Agenda</button>
+  <button class="nav-tab" onclick="switchTab('cronograma',this)">📅 Cronograma</button>
+</nav>
+
+<div class="page active" id="page-dashboard">
+  <div class="section-title">🏆 Desempenho</div>
+  <div class="dash-grid">
+    <div class="card streak-card">
+      <div class="streak-fire" id="streak-fire">💤</div>
+      <div class="streak-info">
+        <div class="streak-num" id="streak-num">0</div>
+        <div class="streak-label">dias de sequência</div>
+        <div class="streak-best" id="streak-best">recorde: 0 dias</div>
+      </div>
+      <div class="streak-meta">
+        <div style="font-size:10px;color:rgba(244,242,237,.4);font-family:'DM Mono',monospace;margin-bottom:4px;">HOJE</div>
+        <div class="streak-meta-num" id="daily-done-num">0</div>
+        <div class="streak-meta-label">/ <span id="daily-goal-show">5</span> tópicos</div>
+      </div>
+    </div>
+    <div class="card goal-card">
+      <h3>🎯 Meta Diária</h3>
+      <div class="goal-row">
+        <label>Tópicos por dia</label>
+        <input type="number" id="goal-input" min="1" max="30" value="5" onchange="saveGoal()">
+      </div>
+      <div class="goal-bar"><div class="goal-fill" id="goal-fill" style="width:0%"></div></div>
+      <div class="goal-status" id="goal-status">0 / 5 marcados hoje</div>
+    </div>
+    <div class="card heatmap-card">
+      <h3>📅 Atividade — últimos 90 dias</h3>
+      <div class="heatmap" id="heatmap"></div>
+      <div class="hm-legend">
+        menos
+        <div class="hm-sq" style="background:var(--cream)"></div>
+        <div class="hm-sq" style="background:#bad6c2"></div>
+        <div class="hm-sq" style="background:#2e9458"></div>
+        <div class="hm-sq" style="background:var(--green)"></div>
+        mais
+      </div>
+    </div>
+    <div class="card chart-card">
+      <h3>📈 Progresso por disciplina</h3>
+      <div class="bar-chart" id="bar-chart"></div>
+    </div>
+  </div>
+  <div class="footer" style="padding-top:20px;">Dados salvos no navegador · Edital DP-2/321/25 PMSP · PIX contribuição voluntária: 07641749674</div>
+</div>
+
+<div class="page" id="page-checklist">
+  <div class="progress-section">
+    <div class="progress-header">
+      <h2>Seu Progresso</h2>
+      <button class="reset-btn" onclick="confirmReset()">⟳ Resetar</button>
+    </div>
+    <div class="overall-progress">
+      <div class="ring-wrap">
+        <svg width="80" height="80" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="32" fill="none" stroke="#eae7de" stroke-width="8"/>
+          <circle id="progress-ring" cx="40" cy="40" r="32" fill="none" stroke="#d4a843" stroke-width="8"
+            stroke-dasharray="201.06" stroke-dashoffset="201.06" stroke-linecap="round" transform="rotate(-90 40 40)"
+            style="transition:stroke-dashoffset .6s ease;"/>
+        </svg>
+        <div class="ring-label">
+          <span class="ring-pct" id="ring-pct">0%</span>
+          <span class="ring-sub">done</span>
+        </div>
+      </div>
+      <div class="progress-info">
+        <h3>Tópicos concluídos</h3>
+        <p><span id="topics-done">0</span> de <span id="topics-total">0</span> tópicos</p>
+        <p style="margin-top:6px;font-size:12px;">Clique no tópico para marcar como estudado.</p>
+        <div class="elim-note">⚠️ Mínimo 30 pts na objetiva + 20 pts na redação para avançar</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">📘 Língua Portuguesa</div>
+  <div class="bloco-info">
+    <div class="bloco-info-inner">
+      <b>20 questões · Eliminatório + Classificatório</b> — Maior peso da prova objetiva. Foco em interpretação e gramática.
+    </div>
+  </div>
+  <div class="discipline-card"><div class="card-inner" id="card-lp">
+    <div class="card-header" onclick="toggleCard('card-lp')">
+      <div class="card-icon" style="background:#e6edf8;">📘</div>
+      <div class="card-meta"><h3>Língua Portuguesa</h3><div class="card-info"><span class="pill pill-q">20 questões</span><span class="pill pill-elim">⛔ Elim. + Class.</span></div></div>
+      <span class="card-pct" id="pct-lp">0%</span><div class="mini-bar"><div class="mini-fill" id="bar-lp" style="width:0%;background:#1a3f8a;"></div></div><span class="chevron">▼</span>
+    </div>
+    <div class="topics-list" id="list-lp">
+      <div class="topic-item" data-key="lp-01"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Leitura e interpretação de textos literários e não literários <span class="hot-tag">🔥 mais cobrado</span></div><div class="topic-tag">Textos de múltiplos gêneros · inferências · identificação de ideia central</div></div></div>
+      <div class="topic-item" data-key="lp-02"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Sinônimos e antônimos</div><div class="topic-tag">Vocabulário contextualizado · sentido de palavras no texto</div></div></div>
+      <div class="topic-item" data-key="lp-03"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Sentido próprio e figurado das palavras</div><div class="topic-tag">Metáfora, metonímia, conotação e denotação</div></div></div>
+      <div class="topic-item" data-key="lp-04"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Pontuação <span class="hot-tag">🔥</span></div><div class="topic-tag">Vírgula, ponto e vírgula, dois-pontos, travessão, aspas; usos e regras</div></div></div>
+      <div class="topic-item" data-key="lp-05"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Classes de palavras: emprego e sentido <span class="hot-tag">🔥</span></div><div class="topic-tag">Substantivo, adjetivo, numeral, pronome, verbo, advérbio, preposição e conjunção</div></div></div>
+      <div class="topic-item" data-key="lp-06"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Concordância verbal e nominal <span class="hot-tag">🔥</span></div><div class="topic-tag">Casos especiais: coletivo, partitivo, porcentagem, sujeito composto</div></div></div>
+      <div class="topic-item" data-key="lp-07"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Regência verbal e nominal <span class="hot-tag">🔥</span></div><div class="topic-tag">Verbos de dupla regência; casos mais cobrados pela VUNESP</div></div></div>
+      <div class="topic-item" data-key="lp-08"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Colocação pronominal</div><div class="topic-tag">Ênclise, próclise e mesóclise; contextos de uso obrigatório</div></div></div>
+      <div class="topic-item" data-key="lp-09"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Crase <span class="hot-tag">🔥</span></div><div class="topic-tag">Uso obrigatório, facultativo e proibido; casos especiais</div></div></div>
+    </div>
+  </div></div>
+
+  <div class="section-title">📐 Matemática</div>
+  <div class="bloco-info">
+    <div class="bloco-info-inner">
+      <b>15 questões · Eliminatório + Classificatório</b> — Nível médio. Foco em resolução de problemas práticos.
+    </div>
+  </div>
+  <div class="discipline-card"><div class="card-inner" id="card-mat">
+    <div class="card-header" onclick="toggleCard('card-mat')">
+      <div class="card-icon" style="background:#fdf0f0;">📐</div>
+      <div class="card-meta"><h3>Matemática</h3><div class="card-info"><span class="pill pill-q">15 questões</span><span class="pill pill-elim">⛔ Elim. + Class.</span></div></div>
+      <span class="card-pct" id="pct-mat">0%</span><div class="mini-bar"><div class="mini-fill" id="bar-mat" style="width:0%;background:#b83232;"></div></div><span class="chevron">▼</span>
+    </div>
+    <div class="topics-list" id="list-mat">
+      <div class="topic-item" data-key="mat-01"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Números inteiros: operações e propriedades</div><div class="topic-tag">Adição, subtração, multiplicação, divisão, potenciação, raízes</div></div></div>
+      <div class="topic-item" data-key="mat-02"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Números racionais — frações e decimais</div><div class="topic-tag">Operações com frações, conversões, dízimas periódicas</div></div></div>
+      <div class="topic-item" data-key="mat-03"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Mínimo Múltiplo Comum (MMC)</div><div class="topic-tag">Cálculo por decomposição; aplicações em problemas</div></div></div>
+      <div class="topic-item" data-key="mat-04"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Razão e proporção <span class="hot-tag">🔥</span></div><div class="topic-tag">Grandezas diretamente e inversamente proporcionais</div></div></div>
+      <div class="topic-item" data-key="mat-05"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Porcentagem <span class="hot-tag">🔥</span></div><div class="topic-tag">Cálculo de porcentagem, aumentos, descontos, juros simples</div></div></div>
+      <div class="topic-item" data-key="mat-06"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Regra de três simples <span class="hot-tag">🔥</span></div><div class="topic-tag">Direto e inverso; contextos práticos</div></div></div>
+      <div class="topic-item" data-key="mat-07"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Média aritmética simples</div><div class="topic-tag">Cálculo e interpretação de médias</div></div></div>
+      <div class="topic-item" data-key="mat-08"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Equação do 1º grau <span class="hot-tag">🔥</span></div><div class="topic-tag">Resolução e interpretação; equações literais</div></div></div>
+      <div class="topic-item" data-key="mat-09"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Sistema de equações do 1º grau <span class="hot-tag">🔥</span></div><div class="topic-tag">Método da substituição e adição; problemas contextualizados</div></div></div>
+      <div class="topic-item" data-key="mat-10"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Sistema métrico: medidas de tempo, comprimento, superfície e capacidade</div><div class="topic-tag">Conversão de unidades; problemas com grandezas</div></div></div>
+      <div class="topic-item" data-key="mat-11"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Tabelas e gráficos <span class="hot-tag">🔥</span></div><div class="topic-tag">Leitura, interpretação e extração de dados</div></div></div>
+      <div class="topic-item" data-key="mat-12"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Noções de geometria</div><div class="topic-tag">Forma, perímetro, área, volume, teorema de Pitágoras</div></div></div>
+      <div class="topic-item" data-key="mat-13"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Raciocínio lógico <span class="hot-tag">🔥</span></div><div class="topic-tag">Proposições, sequências lógicas, diagramas</div></div></div>
+      <div class="topic-item" data-key="mat-14"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Resolução de situações-problema <span class="hot-tag">🔥</span></div><div class="topic-tag">Problemas contextualizados do cotidiano</div></div></div>
+    </div>
+  </div></div>
+
+  <div class="section-title">🌍 Conhecimentos Gerais</div>
+  <div class="bloco-info">
+    <div class="bloco-info-inner">
+      <b>15 questões · Eliminatório + Classificatório</b> — História Geral e do Brasil, Geografia, Atualidades.
+    </div>
+  </div>
+  <div class="discipline-card"><div class="card-inner" id="card-hist">
+    <div class="card-header" onclick="toggleCard('card-hist')">
+      <div class="card-icon" style="background:#fdf6e8;">🌍</div>
+      <div class="card-meta"><h3>História Geral</h3><div class="card-info"><span class="pill pill-q">Parte dos 15q</span><span class="pill pill-elim">⛔ Elim. + Class.</span></div></div>
+      <span class="card-pct" id="pct-hist">0%</span><div class="mini-bar"><div class="mini-fill" id="bar-hist" style="width:0%;background:#b85e20;"></div></div><span class="chevron">▼</span>
+    </div>
+    <div class="topics-list" id="list-hist">
+      <div class="topic-item" data-key="hist-01"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Primeira Guerra Mundial <span class="hot-tag">🔥</span></div><div class="topic-tag">Causas, fases, consequências; Tratado de Versalhes</div></div></div>
+      <div class="topic-item" data-key="hist-02"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Nazifascismo e Segunda Guerra Mundial <span class="hot-tag">🔥</span></div><div class="topic-tag">Ascensão do nazismo, Holocausto, ONU, consequências</div></div></div>
+      <div class="topic-item" data-key="hist-03"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">A Guerra Fria</div><div class="topic-tag">EUA x URSS, corrida armamentista, blocos, queda do Muro</div></div></div>
+      <div class="topic-item" data-key="hist-04"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Globalização e políticas neoliberais</div><div class="topic-tag">Conceitos, organismos internacionais, impactos sociais</div></div></div>
+    </div>
+  </div></div>
+
+  <div class="discipline-card"><div class="card-inner" id="card-histbr">
+    <div class="card-header" onclick="toggleCard('card-histbr')">
+      <div class="card-icon" style="background:#e6f8ee;">🇧🇷</div>
+      <div class="card-meta"><h3>História do Brasil</h3><div class="card-info"><span class="pill pill-q">Parte dos 15q</span><span class="pill pill-elim">⛔ Elim. + Class.</span></div></div>
+      <span class="card-pct" id="pct-histbr">0%</span><div class="mini-bar"><div class="mini-fill" id="bar-histbr" style="width:0%;background:#1a6e45;"></div></div><span class="chevron">▼</span>
+    </div>
+    <div class="topics-list" id="list-histbr">
+      <div class="topic-item" data-key="histbr-01"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Revolução de 1930 e Era Vargas <span class="hot-tag">🔥</span></div><div class="topic-tag">Tenentismo, Estado Novo, CLT, industrialização</div></div></div>
+      <div class="topic-item" data-key="histbr-02"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Constituições Republicanas <span class="hot-tag">🔥</span></div><div class="topic-tag">1891, 1934, 1937, 1946, 1967, 1988; características principais</div></div></div>
+      <div class="topic-item" data-key="histbr-03"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Estrutura política e movimentos sociais no período militar</div><div class="topic-tag">Golpe de 1964, AI-5, guerrilha, anistia</div></div></div>
+      <div class="topic-item" data-key="histbr-04"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Abertura política e redemocratização</div><div class="topic-tag">Diretas Já, PMDB, Constituição de 1988, eleições diretas</div></div></div>
+    </div>
+  </div></div>
+
+  <div class="discipline-card"><div class="card-inner" id="card-geo">
+    <div class="card-header" onclick="toggleCard('card-geo')">
+      <div class="card-icon" style="background:#e8f0fd;">🗺️</div>
+      <div class="card-meta"><h3>Geografia Geral e do Brasil</h3><div class="card-info"><span class="pill pill-q">Parte dos 15q</span><span class="pill pill-elim">⛔ Elim. + Class.</span></div></div>
+      <span class="card-pct" id="pct-geo">0%</span><div class="mini-bar"><div class="mini-fill" id="bar-geo" style="width:0%;background:#1a3f8a;"></div></div><span class="chevron">▼</span>
+    </div>
+    <div class="topics-list" id="list-geo">
+      <div class="topic-item" data-key="geo-01"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Nova ordem mundial, espaço geopolítico e globalização</div><div class="topic-tag">Blocos econômicos, organizações internacionais, multipolaridade</div></div></div>
+      <div class="topic-item" data-key="geo-02"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Principais problemas ambientais <span class="hot-tag">🔥</span></div><div class="topic-tag">Aquecimento global, desmatamento, agenda ambiental</div></div></div>
+      <div class="topic-item" data-key="geo-03"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Natureza brasileira: relevo, hidrografia, clima e vegetação</div><div class="topic-tag">Biomas, bacias hidrográficas, regiões climáticas</div></div></div>
+      <div class="topic-item" data-key="geo-04"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">População: crescimento, distribuição, estrutura e movimentos</div><div class="topic-tag">Êxodo rural, urbanização, pirâmide etária</div></div></div>
+      <div class="topic-item" data-key="geo-05"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Atividades econômicas: industrialização, energia e agropecuária <span class="hot-tag">🔥</span></div><div class="topic-tag">Matriz energética, complexo agroindustrial, polos industriais</div></div></div>
+      <div class="topic-item" data-key="geo-06"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Impactos ambientais no Brasil</div><div class="topic-tag">Queimadas, poluição hídrica, desertificação</div></div></div>
+    </div>
+  </div></div>
+
+  <div class="discipline-card"><div class="card-inner" id="card-atu">
+    <div class="card-header" onclick="toggleCard('card-atu')">
+      <div class="card-icon" style="background:#fff8e1;">🗞️</div>
+      <div class="card-meta"><h3>Atualidades</h3><div class="card-info"><span class="pill pill-q">Parte dos 15q</span><span class="pill pill-class">✅ Classificatório</span></div></div>
+      <span class="card-pct" id="pct-atu">0%</span><div class="mini-bar"><div class="mini-fill" id="bar-atu" style="width:0%;background:#8a6820;"></div></div><span class="chevron">▼</span>
+    </div>
+    <div class="topics-list" id="list-atu">
+      <div class="topic-item" data-key="atu-01"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Fatos políticos e econômicos nacionais <span class="hot-tag">🔥</span></div><div class="topic-tag">Eventos relevantes a partir de março de 2025 (6 meses antes do edital)</div></div></div>
+      <div class="topic-item" data-key="atu-02"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Fatos sociais e culturais nacionais</div><div class="topic-tag">Saúde pública, educação, segurança — mídia local e nacional</div></div></div>
+      <div class="topic-item" data-key="atu-03"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Fatos internacionais <span class="hot-tag">🔥</span></div><div class="topic-tag">Conflitos, eleições mundiais, economia global</div></div></div>
+    </div>
+  </div></div>
+
+  <div class="section-title">💻 Noções de Informática</div>
+  <div class="bloco-info">
+    <div class="bloco-info-inner">
+      <b>5 questões · Eliminatório + Classificatório</b> — Foco em Windows 10, MS-Office 2016 e Google Workspace + Teams.
+    </div>
+  </div>
+  <div class="discipline-card"><div class="card-inner" id="card-inf">
+    <div class="card-header" onclick="toggleCard('card-inf')">
+      <div class="card-icon" style="background:#f3e8ff;">💻</div>
+      <div class="card-meta"><h3>Noções de Informática</h3><div class="card-info"><span class="pill pill-q">5 questões</span><span class="pill pill-elim">⛔ Elim. + Class.</span></div></div>
+      <span class="card-pct" id="pct-inf">0%</span><div class="mini-bar"><div class="mini-fill" id="bar-inf" style="width:0%;background:#5c2a8e;"></div></div><span class="chevron">▼</span>
+    </div>
+    <div class="topics-list" id="list-inf">
+      <div class="topic-item" data-key="inf-01"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">MS-Windows 10: pastas, arquivos e atalhos <span class="hot-tag">🔥</span></div><div class="topic-tag">Área de trabalho, área de transferência, menus, aplicativos MS-Office 2016</div></div></div>
+      <div class="topic-item" data-key="inf-02"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">MS-Word 2016 <span class="hot-tag">🔥</span></div><div class="topic-tag">Edição, formatação, cabeçalhos, tabelas, impressão, índices, campos</div></div></div>
+      <div class="topic-item" data-key="inf-03"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">MS-Excel 2016 <span class="hot-tag">🔥</span></div><div class="topic-tag">Células, fórmulas, funções, gráficos, macros, classificação de dados</div></div></div>
+      <div class="topic-item" data-key="inf-04"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">MS-PowerPoint 2016</div><div class="topic-tag">Slides, animações, transições, inserção de objetos</div></div></div>
+      <div class="topic-item" data-key="inf-05"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Correio eletrônico e Internet <span class="hot-tag">🔥</span></div><div class="topic-tag">E-mail, URL, links, busca e impressão de páginas</div></div></div>
+      <div class="topic-item" data-key="inf-06"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Google Workspace <span class="hot-tag">🔥</span></div><div class="topic-tag">Gmail, Agenda, Meet, Chat, Drive, Docs, Planilhas, Apresentações, Forms</div></div></div>
+      <div class="topic-item" data-key="inf-07"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Microsoft Teams <span class="hot-tag">🔥</span></div><div class="topic-tag">Chats, chamadas, groups, Word/Excel/PowerPoint integrados</div></div></div>
+    </div>
+  </div></div>
+
+  <div class="section-title">🏛️ Noções de Administração Pública</div>
+  <div class="bloco-info">
+    <div class="bloco-info-inner">
+      <b>5 questões · Eliminatório + Classificatório</b> — CF/88, Constituição Estadual SP e Lei de Acesso à Informação.
+    </div>
+  </div>
+  <div class="discipline-card"><div class="card-inner" id="card-adm">
+    <div class="card-header" onclick="toggleCard('card-adm')">
+      <div class="card-icon" style="background:#e6edf8;">🏛️</div>
+      <div class="card-meta"><h3>Adm. Pública / Constitucional</h3><div class="card-info"><span class="pill pill-q">5 questões</span><span class="pill pill-elim">⛔ Elim. + Class.</span></div></div>
+      <span class="card-pct" id="pct-adm">0%</span><div class="mini-bar"><div class="mini-fill" id="bar-adm" style="width:0%;background:#1a2650;"></div></div><span class="chevron">▼</span>
+    </div>
+    <div class="topics-list" id="list-adm">
+      <div class="topic-item" data-key="adm-01"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">CF art. 5º — Direitos e Deveres Individuais e Coletivos <span class="hot-tag">🔥</span></div><div class="topic-tag">Habeas corpus, mandado de segurança, rol de direitos fundamentais</div></div></div>
+      <div class="topic-item" data-key="adm-02"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">CF Título II Cap. IV — Direitos Políticos</div><div class="topic-tag">Voto, elegibilidade, perda e suspensão dos direitos políticos</div></div></div>
+      <div class="topic-item" data-key="adm-03"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">CF — Administração Pública (Cap. VII, Seção I) <span class="hot-tag">🔥</span></div><div class="topic-tag">Princípios LIMPE, cargo público, concurso público, estabilidade</div></div></div>
+      <div class="topic-item" data-key="adm-04"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">CF — Militares dos Estados (Cap. VII, Seção III)</div><div class="topic-tag">Regime jurídico, vedações, direitos dos militares estaduais</div></div></div>
+      <div class="topic-item" data-key="adm-05"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">CF Título V Cap. III — Segurança Pública <span class="hot-tag">🔥</span></div><div class="topic-tag">Art. 144 — órgãos de segurança, PM, polícia civil, federal</div></div></div>
+      <div class="topic-item" data-key="adm-06"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Constituição SP — Poder Executivo e Judiciário</div><div class="topic-tag">Cap. III e IV; Justiça Militar do Estado (Seção V)</div></div></div>
+      <div class="topic-item" data-key="adm-07"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Constituição SP — Servidores Públicos Civis e Militares</div><div class="topic-tag">Cap. II, Seções I e II — direitos, deveres, regime disciplinar</div></div></div>
+      <div class="topic-item" data-key="adm-08"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Constituição SP — Segurança Pública / Polícia Militar <span class="hot-tag">🔥</span></div><div class="topic-tag">Cap. III, Seções I e III — missão, estrutura, hierarquia da PM-SP</div></div></div>
+      <div class="topic-item" data-key="adm-09"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Lei 12.527/11 — Lei de Acesso à Informação <span class="hot-tag">🔥</span></div><div class="topic-tag">Transparência, sigilo, prazos, exceções; regulamentação SP Decreto 68.155/23</div></div></div>
+    </div>
+  </div></div>
+
+  <div class="section-title">✍️ Prova Dissertativa (Redação)</div>
+  <div class="bloco-info">
+    <div class="bloco-info-inner" style="background:#fff0f0;border-color:#f5c4c0;color:#7a0000;">
+      <b>⛔ Eliminatório + Classificatório</b> — 0 a 40 pontos. Mínimo 20 pontos para aprovação. Texto dissertativo-argumentativo em até 30 linhas.
+    </div>
+  </div>
+  <div class="discipline-card"><div class="card-inner" id="card-red">
+    <div class="card-header" onclick="toggleCard('card-red')">
+      <div class="card-icon" style="background:#e6edf8;">✍️</div>
+      <div class="card-meta"><h3>Prova Dissertativa</h3><div class="card-info"><span class="pill pill-q">0 a 40 pts</span><span class="pill pill-elim">⛔ Elim. + Class.</span></div></div>
+      <span class="card-pct" id="pct-red">0%</span><div class="mini-bar"><div class="mini-fill" id="bar-red" style="width:0%;background:#1a2650;"></div></div><span class="chevron">▼</span>
+    </div>
+    <div class="topics-list" id="list-red">
+      <div class="topic-item" data-key="red-01"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Tema (critério a) <span class="hot-tag">🔥</span></div><div class="topic-tag">Atender ao tema proposto; fuga total = nota 0 automática em todos os critérios</div></div></div>
+      <div class="topic-item" data-key="red-02"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Estrutura dissertativo-argumentativa (critério b) <span class="hot-tag">🔥</span></div><div class="topic-tag">Introdução/tese, desenvolvimento com argumentos, conclusão; autonomia do texto</div></div></div>
+      <div class="topic-item" data-key="red-03"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Língua: modalidade e registro formal (critério c) <span class="hot-tag">🔥</span></div><div class="topic-tag">Concordância, regência, ortografia, pontuação, precisão vocabular</div></div></div>
+      <div class="topic-item" data-key="red-04"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Coesão: recursos coesivos (critério d)</div><div class="topic-tag">Conectivos, anáforas, coerência entre parágrafos</div></div></div>
+      <div class="topic-item" data-key="red-05"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Regras práticas VUNESP <span class="hot-tag">🔥</span></div><div class="topic-tag">Mín. 8 linhas autorais · não copiar coletânea · sem 1ª/2ª pessoa · máx. 30 linhas · grafia legível</div></div></div>
+      <div class="topic-item" data-key="red-06"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Prática: 1 redação por semana <span class="hot-tag">🔥</span></div><div class="topic-tag">Temas de atualidades e segurança pública · revisar pelos 4 critérios do edital</div></div></div>
+    </div>
+  </div></div>
+
+  <div class="section-title">🏃 Aptidão Física</div>
+  <div class="bloco-info">
+    <div class="bloco-info-inner">
+      <b>Etapa Eliminatória</b> — Após aprovação nos Exames de Conhecimento. Todos os testes são eliminatórios. Prepare-se com antecedência!
+    </div>
+  </div>
+  <div class="discipline-card"><div class="card-inner" id="card-fis">
+    <div class="card-header" onclick="toggleCard('card-fis')">
+      <div class="card-icon" style="background:#e0f4ee;">🏃</div>
+      <div class="card-meta"><h3>Exame de Aptidão Física</h3><div class="card-info"><span class="pill pill-elim">⛔ Eliminatório</span></div></div>
+      <span class="card-pct" id="pct-fis">0%</span><div class="mini-bar"><div class="mini-fill" id="bar-fis" style="width:0%;background:#0e6e6e;"></div></div><span class="chevron">▼</span>
+    </div>
+    <div class="topics-list" id="list-fis">
+      <div class="topic-item" data-key="fis-01"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Barra fixa (masculino): 3 repetições <span class="hot-tag">🔥</span></div><div class="topic-tag">Pegada pronada, queixo acima da barra, sem balanço — treinar regularmente</div></div></div>
+      <div class="topic-item" data-key="fis-02"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Isometria na barra (feminino): mínimo 7 segundos <span class="hot-tag">🔥</span></div><div class="topic-tag">Queixo acima da barra na posição estática — treinar sustentação</div></div></div>
+      <div class="topic-item" data-key="fis-03"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Abdominal remador: 36 rep. (M) / 32 rep. (F) em 60s <span class="hot-tag">🔥</span></div><div class="topic-tag">Decúbito dorsal, flexão simultânea de tronco e joelhos, cotovelos alinhados</div></div></div>
+      <div class="topic-item" data-key="fis-04"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Corrida 50 metros: 8"25 (M) / 9"50 (F) <span class="hot-tag">🔥</span></div><div class="topic-tag">Treinar saída de blocos e velocidade de reação</div></div></div>
+      <div class="topic-item" data-key="fis-05"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Corrida 2.400 metros: 13'00" (M) / 15'00" (F) <span class="hot-tag">🔥</span></div><div class="topic-tag">Resistência aeróbica — sem parar durante o teste · treinar regularmente</div></div></div>
+      <div class="topic-item" data-key="fis-06"><div class="topic-check"></div><div class="topic-text"><div class="topic-name">Estatura mínima e IMC</div><div class="topic-tag">Homem: 1,60m · Mulher: 1,55m · IMC entre 18 e 25 (aferido no exame de saúde)</div></div></div>
+    </div>
+  </div></div>
+</div>
+
+<div class="page" id="page-agenda">
+  <div class="section-title">🗓️ Agenda Semanal</div>
+  <div class="agenda-wrap">
+    <div class="week-nav">
+      <button class="week-btn" onclick="shiftWeek(-1)">← Anterior</button>
+      <h3 id="week-label">Esta Semana</h3>
+      <button class="week-btn" onclick="shiftWeek(1)">Próxima →</button>
+    </div>
+    <div class="week-grid" id="week-grid"></div>
+    <div style="margin-top:14px;font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;">
+      clique para editar · duplo clique para marcar como concluída
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-cronograma">
+  <div class="section-title">📅 Cronograma — Edital DP-2/321/25</div>
+  <div class="timeline-section">
+    <div class="crono-table-wrap">
+      <table class="crono-table">
+        <thead><tr><th>Evento</th><th>Data</th></tr></thead>
+        <tbody>
+          <tr><td>Publicação do Edital (DOESP)</td><td>03/09/2025</td></tr>
+          <tr><td>Início das inscrições</td><td>08/09/2025</td></tr>
+          <tr><td>Término das inscrições</td><td>23/10/2025</td></tr>
+          <tr><td>Isenção/redução de taxa — solicitação</td><td>08 a 09/09/2025</td></tr>
+          <tr><td>Resultado isenção/redução</td><td>a partir de 24/09/2025</td></tr>
+          <tr><td><strong>Aplicação das provas (obj. + redação)</strong></td><td><strong>30/11/2025</strong></td></tr>
+          <tr><td>Divulgação do gabarito</td><td>Após as provas</td></tr>
+          <tr><td>Exames de Aptidão Física</td><td>A definir (após provas)</td></tr>
+          <tr><td>Resultado final</td><td>A definir</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-header"><span class="phase-num">01</span><div><h3>Fase Base — Fundamentos</h3><div style="font-size:11px;color:rgba(244,242,237,.5);">Setembro e início de Outubro</div></div><span>~50h</span></div>
+      <div class="phase-body"><div class="phase-rows">
+        <div class="phase-row"><div class="phase-dot" style="background:#1a3f8a;"></div><strong>Português:</strong>&nbsp;interpretação de textos, classes de palavras, concordância</div>
+        <div class="phase-row"><div class="phase-dot" style="background:#b83232;"></div><strong>Matemática:</strong>&nbsp;operações básicas, frações, porcentagem, regra de três</div>
+        <div class="phase-row"><div class="phase-dot" style="background:#b85e20;"></div><strong>C. Gerais:</strong>&nbsp;História Geral (guerras) + História do Brasil (1930–1985)</div>
+        <div class="phase-row"><div class="phase-dot" style="background:#5c2a8e;"></div><strong>Informática:</strong>&nbsp;Windows + Word + Excel + Correio eletrônico</div>
+        <div class="phase-row"><div class="phase-dot" style="background:#0e6e6e;"></div><strong>Físico:</strong>&nbsp;iniciar treinos de corrida e abdominal (base aeróbica)</div>
+        <div class="phase-row"><div class="phase-dot" style="background:#d4a843;"></div><strong>Meta:</strong>&nbsp;8h/semana + 30 questões VUNESP antigas</div>
+      </div></div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-header"><span class="phase-num">02</span><div><h3>Fase Aprofundamento</h3><div style="font-size:11px;color:rgba(244,242,237,.5);">Outubro</div></div><span>~70h</span></div>
+      <div class="phase-body"><div class="phase-rows">
+        <div class="phase-row"><div class="phase-dot" style="background:#1a3f8a;"></div><strong>Português:</strong>&nbsp;crase, regência, colocação pronominal + 1 redação/semana</div>
+        <div class="phase-row"><div class="phase-dot" style="background:#b83232;"></div><strong>Matemática:</strong>&nbsp;equações, geometria, gráficos/tabelas, raciocínio lógico</div>
+        <div class="phase-row"><div class="phase-dot" style="background:#b85e20;"></div><strong>C. Gerais:</strong>&nbsp;Redemocratização + Geografia do Brasil + Atualidades</div>
+        <div class="phase-row"><div class="phase-dot" style="background:#5c2a8e;"></div><strong>Informática:</strong>&nbsp;PowerPoint + Google Workspace + MS Teams</div>
+        <div class="phase-row"><div class="phase-dot" style="background:#1a2650;"></div><strong>Adm. Pública:</strong>&nbsp;CF art. 5º + art. 144 + Constituição SP + Lei 12.527</div>
+        <div class="phase-row"><div class="phase-dot" style="background:#0e6e6e;"></div><strong>Físico:</strong>&nbsp;incluir barra fixa, abdominal cronometrado e tiro de 50m</div>
+        <div class="phase-row"><div class="phase-dot" style="background:#d4a843;"></div><strong>Meta:</strong>&nbsp;10h/semana + simulado semanal completo</div>
+      </div></div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-header"><span class="phase-num">03</span><div><h3>Revisão Intensiva</h3><div style="font-size:11px;color:rgba(244,242,237,.5);">Novembro — até 30/11</div></div><span>~50h</span></div>
+      <div class="phase-body"><div class="phase-rows">
+        <div class="phase-row"><div class="phase-dot" style="background:#d4a843;"></div><strong>Simulados:</strong>&nbsp;2 por semana no tempo real (5h) — todas as disciplinas</div>
+        <div class="phase-row"><div class="phase-dot" style="background:#1a3f8a;"></div><strong>Português:</strong>&nbsp;revisar concordância, crase, pontuação — pontos fracos</div>
+        <div class="phase-row"><div class="phase-dot" style="background:#b83232;"></div><strong>Matemática:</strong>&nbsp;maratonar situações-problema e raciocínio lógico</div>
+        <div class="phase-row"><div class="phase-dot" style="background:#1a2650;"></div><strong>Adm. Pública:</strong>&nbsp;reler artigos-chave da CF e Constituição SP</div>
+        <div class="phase-row"><div class="phase-dot" style="background:#1a3f8a;"></div><strong>Redação:</strong>&nbsp;1 por semana + corrigir pelos 4 critérios do edital</div>
+        <div class="phase-row"><div class="phase-dot" style="background:#b85e20;"></div><strong>Atualidades:</strong>&nbsp;ler G1 / Agência Brasil diariamente (15 min)</div>
+        <div class="phase-row"><div class="phase-dot" style="background:#0e6e6e;"></div><strong>Físico:</strong>&nbsp;manter condicionamento sem exagerar (não lesionar pré-prova)</div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:28px;">💡 Dicas da Banca VUNESP</div>
+  <div class="tips-grid">
+    <div class="tip-card"><h4>📘 Português VUNESP (20 questões)</h4><ul>
+      <li>Interpretação de texto é sempre a maior parte — 5–8 questões</li>
+      <li>Concordância com casos especiais (coletivo, partitivo, %)</li>
+      <li>Crase e pontuação com vírgula caem toda edição</li>
+      <li>Classes de palavras em contexto — não decore definições</li>
+    </ul></div>
+    <div class="tip-card"><h4>📐 Matemática VUNESP (15 questões)</h4><ul>
+      <li>Situações-problema contextualizadas são sempre cobradas</li>
+      <li>Porcentagem e regra de três: pelo menos 2–3 questões</li>
+      <li>Raciocínio lógico está no conteúdo — não negligencie</li>
+      <li>Leitura de gráficos e tabelas: treinar interpretação</li>
+    </ul></div>
+    <div class="tip-card"><h4>🌍 C. Gerais VUNESP (15 questões)</h4><ul>
+      <li>Atualidades: somente fatos de até 6 meses antes do edital</li>
+      <li>Brasil: Era Vargas, Constituição 88 e redemocratização são os mais frequentes</li>
+      <li>Leia G1 e Agência Brasil por 15 minutos diários</li>
+      <li>Evite aprofundar muito um tema só — abrangência é chave</li>
+    </ul></div>
+    <div class="tip-card"><h4>💻 Informática VUNESP (5 questões)</h4><ul>
+      <li>Google Workspace e Teams são novidade — priorize!</li>
+      <li>Excel: fórmulas SOMA, SE, MÉDIA, PROCV são frequentes</li>
+      <li>Word: estilos, mala direta, controle de alterações</li>
+      <li>5 questões = cada uma vale muito na nota final!</li>
+    </ul></div>
+    <div class="tip-card"><h4>🏛️ Adm. Pública VUNESP (5 questões)</h4><ul>
+      <li>Art. 5º CF e art. 144 CF: leitura obrigatória da letra da lei</li>
+      <li>Constituição SP — Polícia Militar (Seção III): cai todo ano</li>
+      <li>Lei 12.527/11: transparência ativa x passiva, prazos, exceções</li>
+      <li>Princípios da Adm. Pública (LIMPE): decorar e entender</li>
+    </ul></div>
+    <div class="tip-card"><h4>✍️ Redação VUNESP (eliminatório)</h4><ul>
+      <li>Mínimo 20/40 para não ser eliminado — escreva com calma</li>
+      <li>Não use 1ª ou 2ª pessoa — texto deve ter autonomia</li>
+      <li>Mínimo 8 linhas autorais; ideal 20–28 linhas</li>
+      <li>Não copie a coletânea — paráfrase excessiva penaliza</li>
+    </ul></div>
+  </div>
+  
+  <div class="section-title" style="margin-top:28px;">🤝 Apoiar o Projeto</div>
+  <div style="max-width:760px;margin:0 auto 20px;padding:0 20px;">
+    <div style="background:var(--police);color:var(--paper);border-radius:10px;padding:32px 24px;font-size:13px;line-height:1.7;text-align:center;box-shadow:0 4px 12px var(--shadow);">
+      
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--gold);letter-spacing:1px;margin-bottom:12px;">Contribuição Voluntária</div>
+      
+      <p style="max-width:540px;margin:0 auto 24px;color:rgba(244,242,237,.8);">
+        Este plano de estudos é 100% gratuito e foi criado para ajudar candidatos ao concurso da PMSP. Se ele estiver sendo útil, você pode contribuir voluntariamente para manter e melhorar o projeto.
+      </p>
+
+      <div style="background:white;padding:12px;border-radius:12px;display:inline-block;margin-bottom:24px;border:2px solid var(--gold-dim);">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=00020126330014br.gov.bcb.pix0111076417496745204000053039865802BR5925RODRIGO_GONCALVES_DO_VALE6013Para_de_Minas610935661-29262290525TQ3D03269540177686204840563040DCC" 
+             alt="QR Code PIX Rodrigo" 
+             style="display:block;width:160px;height:160px;border-radius:4px;">
+      </div>
+
+      <div style="background:rgba(0,0,0,0.25);padding:14px 24px;border-radius:8px;display:inline-block;border:1px solid rgba(212,168,67,.2);">
+        <span style="font-size:10px;color:rgba(244,242,237,.5);text-transform:uppercase;letter-spacing:1.5px;display:block;margin-bottom:6px;">Chave PIX (CPF)</span>
+        <strong style="color:var(--gold);font-family:'DM Mono',monospace;font-size:18px;letter-spacing:1px;user-select:all;">07641749674</strong>
+      </div>
+
+      <span style="color:rgba(244,242,237,.45);font-size:12px;display:block;margin-top:24px;">Qualquer valor é bem-vindo e muito agradecido. Bons estudos! 🚔⭐</span>
+    </div>
+  </div>
+
+  <div class="footer">Plano baseado no Edital PMSP DP-2/321/25 · Banca VUNESP · Prova: 30/11/2025 · Dados salvos localmente</div>
+</div>
+
+<script>
+/* ══ STORAGE ══ */
+const SK='pmsp_v1';
+function loadData(){try{return JSON.parse(localStorage.getItem(SK)||'{}');}catch{return{};}}
+function saveData(d){try{localStorage.setItem(SK,JSON.stringify(d));}catch(_){}flashToast();}
+let _tt=null;
+function flashToast(){const t=document.getElementById('save-toast');t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),1600);}
+
+/* ══ TABS ══ */
+const TAB_ORDER=['dashboard','checklist','agenda','cronograma'];
+let currentTab='dashboard';
+function switchTab(name,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab,.bn-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('[data-tab="'+name+'"]').forEach(b=>b.classList.add('active'));
+  if(btn)btn.classList.add('active');
+  currentTab=name;
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='dashboard')renderDashboard();
+  if(name==='agenda')renderWeek();
+}
+
+/* ══ CHECKLIST ══ */
+const GROUPS=['lp','mat','hist','histbr','geo','atu','inf','adm','red','fis'];
+const GROUP_LABELS={lp:'Português',mat:'Matemática',hist:'Hist. Geral',histbr:'Hist. Brasil',geo:'Geografia',atu:'Atualidades',inf:'Informática',adm:'Adm. Pública',red:'Redação',fis:'Apt. Física'};
+const GROUP_COLORS={lp:'#1a3f8a',mat:'#b83232',hist:'#b85e20',histbr:'#1a6e45',geo:'#1a3f8a',atu:'#8a6820',inf:'#5c2a8e',adm:'#1a2650',red:'#1a2650',fis:'#0e6e6e'};
+
+function toggleCard(id){document.getElementById(id).classList.toggle('open');}
+
+function toggleTopic(el){
+  const d=loadData();
+  const key=el.dataset.key;
+  el.classList.toggle('done');
+  const isDone=el.classList.contains('done');
+  d.topics=d.topics||{};
+  d.topics[key]=isDone;
+  const today=todayStr();
+  d.daily=d.daily||{};
+  if(isDone)d.daily[today]=(d.daily[today]||0)+1;
+  else d.daily[today]=Math.max(0,(d.daily[today]||1)-1);
+  saveData(d);
+  const g=el.closest('.topics-list').id.replace('list-','');
+  updateGroup(g);
+  updateOverall();
+  updateDailyGoal();
+  updateStreak();
+}
+
+function attachTopics(){
+  document.querySelectorAll('.topic-item').forEach(el=>{
+    el.addEventListener('click',()=>toggleTopic(el));
+  });
+}
+
+function restoreTopics(){
+  const topics=(loadData().topics)||{};
+  document.querySelectorAll('.topic-item').forEach(el=>{
+    if(topics[el.dataset.key])el.classList.add('done');
+  });
+}
+
+function updateGroup(g){
+  const list=document.getElementById('list-'+g);if(!list)return;
+  const total=list.querySelectorAll('.topic-item').length;
+  const done=list.querySelectorAll('.topic-item.done').length;
+  const pct=total?Math.round(done/total*100):0;
+  const pe=document.getElementById('pct-'+g),be=document.getElementById('bar-'+g);
+  if(pe)pe.textContent=pct+'%';
+  if(be)be.style.width=pct+'%';
+}
+
+function updateOverall(){
+  const total=document.querySelectorAll('.topic-item').length;
+  const done=document.querySelectorAll('.topic-item.done').length;
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('topics-done').textContent=done;
+  document.getElementById('topics-total').textContent=total;
+  document.getElementById('ring-pct').textContent=pct+'%';
+  document.getElementById('progress-ring').style.strokeDashoffset=201.06-(pct/100)*201.06;
+}
+
+function confirmReset(){
+  if(!confirm('Resetar todo o progresso?'))return;
+  const d=loadData();d.topics={};d.daily={};saveData(d);
+  document.querySelectorAll('.topic-item.done').forEach(el=>el.classList.remove('done'));
+  GROUPS.forEach(g=>updateGroup(g));updateOverall();renderDashboard();
+}
+
+/* ══ STREAK ══ */
+function todayStr(){return new Date().toISOString().slice(0,10);}
+function computeStreak(daily){
+  if(!Object.keys(daily).length)return{streak:0,best:0};
+  const today=todayStr();
+  const hasTodayActivity=(daily[today]||0)>0;
+  const ptr=new Date((hasTodayActivity?today:new Date(new Date().setDate(new Date().getDate()-1)).toISOString().slice(0,10))+'T12:00:00');
+  let streak=0;
+  while((daily[ptr.toISOString().slice(0,10)]||0)>0){streak++;ptr.setDate(ptr.getDate()-1);}
+  const sorted=Object.keys(daily).filter(k=>(daily[k]||0)>0).sort();
+  let best=0,cur=0;
+  for(let i=0;i<sorted.length;i++){
+    if(i===0){cur=1;}else{
+      const prev=new Date(sorted[i-1]+'T12:00:00'),curr=new Date(sorted[i]+'T12:00:00');
+      cur=((curr-prev)/864e5<=1.5)?cur+1:1;
+    }
+    best=Math.max(best,cur);
+  }
+  return{streak,best};
+}
+function updateStreak(){
+  const d=loadData();
+  const{streak,best}=computeStreak(d.daily||{});
+  document.getElementById('streak-num').textContent=streak;
+  document.getElementById('streak-best').textContent='recorde: '+best+' dia'+(best!==1?'s':'');
+  document.getElementById('streak-fire').textContent=streak>=14?'🔥':streak>=7?'✨':streak>=3?'⚡':'💤';
+}
+function saveGoal(){
+  const v=Math.max(1,parseInt(document.getElementById('goal-input').value)||5);
+  const d=loadData();d.goal=v;saveData(d);updateDailyGoal();
+}
+function updateDailyGoal(){
+  const d=loadData();
+  const goal=d.goal||5;
+  const todayDone=(d.daily||{})[todayStr()]||0;
+  const pct=Math.min(100,Math.round(todayDone/goal*100));
+  document.getElementById('goal-input').value=goal;
+  document.getElementById('goal-fill').style.width=pct+'%';
+  document.getElementById('goal-status').textContent=todayDone+' / '+goal+' tópicos hoje'+(pct>=100?' 🎉':'');
+  document.getElementById('daily-done-num').textContent=todayDone;
+  document.getElementById('daily-goal-show').textContent=goal;
+}
+
+/* ══ HEATMAP ══ */
+function buildHeatmap(){
+  const daily=(loadData().daily)||{};
+  const container=document.getElementById('heatmap');container.innerHTML='';
+  const today=new Date();
+  for(let i=89;i>=0;i--){
+    const dt=new Date(today);dt.setDate(dt.getDate()-i);
+    const s=dt.toISOString().slice(0,10);
+    const count=daily[s]||0;
+    let cls='hm-day';
+    if(count>=8)cls+=' s4';else if(count>=5)cls+=' s3';else if(count>=2)cls+=' s2';else if(count>=1)cls+=' s1';
+    if(i===0)cls+=' today';
+    const el=document.createElement('div');el.className=cls;
+    const tip=document.createElement('div');tip.className='hm-tip';
+    tip.textContent=s+': '+count+' tópico'+(count!==1?'s':'');
+    el.appendChild(tip);container.appendChild(el);
+  }
+}
+
+/* ══ BAR CHART ══ */
+function buildBarChart(){
+  const chart=document.getElementById('bar-chart');chart.innerHTML='';
+  GROUPS.forEach(g=>{
+    const list=document.getElementById('list-'+g);if(!list)return;
+    const total=list.querySelectorAll('.topic-item').length;
+    const done=list.querySelectorAll('.topic-item.done').length;
+    const pct=total?Math.round(done/total*100):0;
+    const row=document.createElement('div');row.className='bar-row';
+    row.innerHTML=`<div class="bar-label">${GROUP_LABELS[g]}</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${GROUP_COLORS[g]};"></div></div><div class="bar-val">${done}/${total}</div>`;
+    chart.appendChild(row);
+  });
+}
+
+function renderDashboard(){updateStreak();updateDailyGoal();buildHeatmap();buildBarChart();}
+
+/* ══ AGENDA ══ */
+const DAY_NAMES=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+let weekOffset=0,editingTask=null;
+function getWeekDates(offset){
+  const today=new Date();
+  const dow=today.getDay();
+  const monday=new Date(today);
+  monday.setDate(today.getDate()-dow+1+(offset*7));
+  return Array.from({length:7},(_,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);return d;});
+}
+function getWeekKey(date){
+  const d=new Date(date);d.setHours(12,0,0,0);
+  const jan4=new Date(d.getFullYear(),0,4);
+  const week=Math.ceil(((d-jan4)/864e5+jan4.getDay()+1)/7);
+  return d.getFullYear()+'-W'+String(week).padStart(2,'0');
+}
+function shiftWeek(dir){weekOffset+=dir;renderWeek();}
+function renderWeek(){
+  const days=getWeekDates(weekOffset);
+  const wk=getWeekKey(days[0]);
+  const d=loadData();
+  const weekData=(d.agenda||{})[wk]||{};
+  const todayISO=new Date().toISOString().slice(0,10);
+  const fmt=dt=>dt.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
+  document.getElementById('week-label').textContent=fmt(days[0])+' – '+fmt(days[6]);
+  const grid=document.getElementById('week-grid');grid.innerHTML='';
+  days.forEach((dt,i)=>{
+    const iso=dt.toISOString().slice(0,10);
+    const isToday=iso===todayISO;
+    const tasks=weekData[i]||[];
+    const col=document.createElement('div');
+    col.className='day-col'+(isToday?' today-col':'');
+    col.innerHTML=`<div class="day-name">${DAY_NAMES[dt.getDay()]}</div><div class="day-date">${dt.getDate()}</div><div class="day-tasks" id="dt-${i}"></div><button class="add-task-btn" onclick="openModal('${wk}',${i},null)">+ tarefa</button>`;
+    grid.appendChild(col);
+    const tc=col.querySelector('#dt-'+i);
+    tasks.forEach((task,ti)=>{
+      const btn=document.createElement('button');
+      btn.className='day-task'+(task.done?' task-done':'');
+      btn.innerHTML=`<div class="task-dot" style="background:${task.color||'#d4a843'};"></div><span>${task.text}</span>`;
+      btn.addEventListener('click',e=>{e.stopPropagation();openModal(wk,i,ti);});
+      btn.addEventListener('dblclick',e=>{e.stopPropagation();e.preventDefault();toggleTaskDone(wk,i,ti);});
+      tc.appendChild(btn);
+    });
+  });
+}
+function openModal(wk,dayIdx,taskIdx){
+  editingTask={wk,dayIdx,taskIdx};
+  const d=loadData();
+  const tasks=((d.agenda||{})[wk]||{})[dayIdx]||[];
+  const isEdit=taskIdx!==null&&taskIdx!==undefined;
+  document.getElementById('modal-title').textContent=isEdit?'Editar Tarefa':'Nova Tarefa';
+  document.getElementById('task-input').value=isEdit?(tasks[taskIdx]?.text||''):'';
+  document.getElementById('task-color').value=isEdit?(tasks[taskIdx]?.color||'#d4a843'):'#d4a843';
+  document.getElementById('modal-del').style.display=isEdit?'block':'none';
+  document.getElementById('task-modal').classList.add('show');
+  setTimeout(()=>document.getElementById('task-input').focus(),50);
+}
+function closeModal(){document.getElementById('task-modal').classList.remove('show');editingTask=null;}
+function saveTask(){
+  const text=document.getElementById('task-input').value.trim();if(!text)return;
+  const color=document.getElementById('task-color').value;
+  const d=loadData();const{wk,dayIdx,taskIdx}=editingTask;
+  d.agenda=d.agenda||{};d.agenda[wk]=d.agenda[wk]||{};d.agenda[wk][dayIdx]=d.agenda[wk][dayIdx]||[];
+  if(taskIdx!==null&&taskIdx!==undefined){d.agenda[wk][dayIdx][taskIdx]={...d.agenda[wk][dayIdx][taskIdx],text,color};}
+  else{d.agenda[wk][dayIdx].push({text,color,done:false});}
+  saveData(d);closeModal();renderWeek();
+}
+function deleteTask(){
+  if(!editingTask)return;const{wk,dayIdx,taskIdx}=editingTask;
+  const d=loadData();
+  if(d.agenda?.[wk]?.[dayIdx]){d.agenda[wk][dayIdx].splice(taskIdx,1);saveData(d);}
+  closeModal();renderWeek();
+}
+function toggleTaskDone(wk,dayIdx,taskIdx){
+  const d=loadData();
+  if(d.agenda?.[wk]?.[dayIdx]?.[taskIdx]!==undefined){
+    d.agenda[wk][dayIdx][taskIdx].done=!d.agenda[wk][dayIdx][taskIdx].done;
+    saveData(d);renderWeek();
+  }
+}
+document.getElementById('task-modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+document.getElementById('task-input').addEventListener('keydown',e=>{if(e.key==='Enter')saveTask();if(e.key==='Escape')closeModal();});
+
+/* ══ SWIPE ══ */
+(function(){
+  let sx=0,sy=0,moved=false;
+  document.addEventListener('touchstart',e=>{
+    if(e.target.closest('.modal,.topics-list,.heatmap,.week-grid'))return;
+    sx=e.touches[0].clientX;sy=e.touches[0].clientY;moved=false;
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    if(Math.abs(e.touches[0].clientX-sx)>10)moved=true;
+  },{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(!moved)return;
+    const dx=e.changedTouches[0].clientX-sx;
+    const dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)<40||Math.abs(dy)>Math.abs(dx)*1.2)return;
+    const idx=TAB_ORDER.indexOf(currentTab);
+    if(dx<-50&&idx<TAB_ORDER.length-1){
+      const next=TAB_ORDER[idx+1];
+      switchTab(next,document.querySelector('.bn-tab[data-tab="'+next+'"]'));
+    }else if(dx>50&&idx>0){
+      const prev=TAB_ORDER[idx-1];
+      switchTab(prev,document.querySelector('.bn-tab[data-tab="'+prev+'"]'));
+    }
+  },{passive:true});
+})();
+
+/* ══ INIT ══ */
+document.addEventListener('DOMContentLoaded',()=>{
+  restoreTopics();attachTopics();
+  GROUPS.forEach(g=>updateGroup(g));updateOverall();
+  renderDashboard();
+  document.querySelectorAll('.bn-tab').forEach(b=>{
+    if(b.dataset.tab==='dashboard')b.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
